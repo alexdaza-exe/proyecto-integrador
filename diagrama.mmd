@@ -1,0 +1,54 @@
+
+flowchart TD
+    A([Inicio]) --> B[/Ingresar nombre/]
+    B --> C{¿Nombre válido?}
+    C -- No --> B
+    C -- Sí --> D[Mostrar menú principal]
+
+    D --> E[/Ingresar opción/]
+    E --> F{¿Es un número entero?}
+    F -- No --> G[Mostrar error]
+    G --> D
+
+    F -- Sí --> H{¿Qué opción eligió?}
+    H -- 2 --> Z([Fin])
+    H -- Otra --> I[Opción no válida]
+    I --> D
+
+    H -- 1 --> J[Seleccionar palabra aleatoria]
+    J --> K["Intentos = 5
+    Puntos = 0
+    Letras usadas = lista vacía"]
+
+    K --> L{¿Quedan intentos?}
+    L -- No --> M[Mostrar derrota]
+    L -- Sí --> N[Mostrar palabra oculta, intentos y puntuación]
+
+    N --> O{¿Palabra descubierta?}
+    O -- Sí --> P[Sumar 50 puntos]
+    O -- No --> Q[/Ingresar letras o palabra completa/]
+
+    Q --> R{¿Adivinó la palabra completa?}
+    R -- Sí --> S[Sumar 100 puntos]
+    R -- No --> T{¿Palabra completa incorrecta?}
+
+    T -- Sí --> U[Restar 20 puntos y un intento]
+    U --> L
+
+    T -- No --> V{¿Letras válidas?}
+    V -- No --> W[Mostrar mensaje de error]
+    W --> L
+
+    V -- Sí --> X{¿Todas las letras son correctas?}
+    X -- Sí --> Y[Guardar letras y calcular puntos con bonificación]
+    X -- No --> AA[Restar puntos y un intento]
+
+    Y --> L
+    AA --> L
+
+    P --> AB[Mostrar victoria]
+    S --> AB
+
+    AB --> AC[/Mostrar resultados finales/]
+    M --> AC
+    AC --> D

@@ -1,0 +1,37 @@
+
+flowchart TD
+
+    subgraph F1["elegir_palabra"]
+        A([Recibir palabras])
+        A --> B[Elegir palabra aleatoria]
+        B --> C([Retornar palabra])
+    end
+
+    subgraph F2["mostrar_palabra"]
+        D([Recibir palabra y letras usadas])
+        D --> E[Ocultar letras no acertadas]
+        E --> F([Retornar resultado])
+    end
+
+    subgraph F3["validar"]
+        G([Recibir letras y letras usadas])
+        G --> H{¿Letras válidas y no repetidas?}
+        H -- Sí --> I([Retornar True])
+        H -- No --> J([Retornar False])
+    end
+
+    subgraph F4["comprobar"]
+        K([Recibir palabra y letras])
+        K --> L{¿Todas las letras son correctas?}
+        L -- Sí --> M([Retornar True])
+        L -- No --> N([Retornar False])
+    end
+
+    subgraph F5["calcularpuntos"]
+        O([Recibir puntos, acierto y cantidad])
+        O --> P{¿Acierto?}
+        P -- Sí --> Q[Sumar puntos y bonificación]
+        P -- No --> R[Restar puntos]
+        Q --> S([Retornar puntos])
+        R --> S
+    end
